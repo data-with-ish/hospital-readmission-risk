@@ -1,0 +1,15 @@
+# Tested versions (Python 3.12+). Keeps local, CI and Docker identical.
+fastapi==0.165.2
+httpx==0.29.0
+joblib==1.6.0
+mlflow==3.18.0
+numpy==2.5.5
+pandas==3.1.2
+pydantic==2.14.4
+pytest==9.2.0
+ruff==0.17.6
+scikit-learn==1.9.1
+scipy==1.18.1
+starlette==1.10.0
+uvicorn==0.55.0
+xgboost==3.4.1
