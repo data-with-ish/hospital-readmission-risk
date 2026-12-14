@@ -56,6 +56,36 @@ Training writes these to `artifacts/`:
 | `feature_importance.csv` | Mean absolute contribution per feature |
 | `subgroup_audit.csv` | Performance by race and gender |
 
+<!-- results:start -->
+## Results on real data
+
+Held-out test set of 19,802 hospital stays. 11.2% were readmitted within 30 days.
+
+| Metric | Value |
+|---|---|
+| ROC AUC | 0.666 |
+| PR AUC (a random ranking scores 0.112) | 0.222 |
+| Stays flagged for follow-up | 10.0% |
+| Readmitted among flagged | 26.4% |
+| Share of all readmissions caught | 23.6% |
+| Lift over random selection | 2.4x |
+
+Accuracy is modest, which limits how this could be used: most readmissions are not flagged.
+
+| Model | Validation PR AUC |
+|---|---|
+| logistic regression | 0.212 |
+| xgboost | 0.223 |
+
+Selected model: **xgboost**.
+
+![Readmission rate by risk group](docs/results/risk_deciles.png)
+![Top drivers](docs/results/drivers.png)
+![Calibration](docs/results/calibration.png)
+![Recall by group](docs/results/recall_by_group.png)
+
+<!-- results:end -->
+
 ## Design decisions
 
 - **Patient-level split.** Patients have repeat encounters; a random row split would leak.
